@@ -913,11 +913,12 @@ const EST_DEF = {
   sab:    { m: "09:30", mb: 4, t: "",      tb: 0, obj: 200 },
   dom:    { m: "",      mb: 0, t: "",      tb: 0, obj: 0 }
 };
+let _estCfg = null;
 function EST(){
   if (!state.estudio || typeof state.estudio !== "object") state.estudio = {};
   const e = state.estudio;
-  e.ses = e.ses || {}; e.gym = e.gym || {};
-  e.cfg = Object.assign(JSON.parse(JSON.stringify(EST_DEF)), e.cfg || {});
+  if (!e.ses) e.ses = {}; if (!e.gym) e.gym = {};
+  if (e.cfg !== _estCfg){ _estCfg = Object.assign(JSON.parse(JSON.stringify(EST_DEF)), e.cfg || {}); e.cfg = _estCfg; }
   return e;
 }
 const estMin = h => { if (!h) return null; const [a,b] = h.split(":").map(Number); return a*60+b; };
@@ -1103,7 +1104,7 @@ function renderEstudio(){
 
   /* historial */
   const semanas = [1,2,3,4].map(i => estSumaDias(lun, -7*i)).map(l => { const ds = estSemana(l); return { l, t: ds.reduce((a,f)=>a+estTotal(f),0), o: ds.reduce((a,f)=>a+estObj(f),0), ok: ds.filter(f => estObj(f) && estTotal(f) >= estObj(f)).length }; }).filter(s => s.t > 0);
-  let racha = 0; for (let f = estSumaDias(hoy, -1); racha < 400; f = estSumaDias(f, -1)){ const o = estObj(f); if (!o) continue; if (estTotal(f) >= o) racha++; else break; }
+  let racha = 0; { const ini = estIni().fecha || hoy; for (let f = estSumaDias(hoy, -1), n = 0; f >= ini && n < 800; f = estSumaDias(f, -1), n++){ const o = estObj(f); if (!o) continue; if (estTotal(f) >= o) racha++; else break; } }
   const hist = `<section class="est-card"><div class="est-row"><h2 class="est-h2">Constancia</h2><span class="est-small">Racha: <b>${racha}</b> día${racha===1?"":"s"} seguidos cumpliendo</span></div>
     ${semanas.length ? `<table class="est-tab"><thead><tr><th>Semana</th><th>Horas</th><th>Objetivo</th><th>Días cumplidos</th></tr></thead><tbody>${semanas.map(s => `<tr><td>${fmt(s.l)}</td><td><b>${estHM(s.t)}</b></td><td>${estHM(s.o)}</td><td>${s.ok}</td></tr>`).join("")}</tbody></table>` : `<p class="est-small">Aquí verás las semanas anteriores en cuanto haya registro.</p>`}</section>`;
 
