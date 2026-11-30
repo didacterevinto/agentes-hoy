@@ -212,6 +212,52 @@ button.chip{cursor:pointer}
 .hidx li b{color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
 @media (max-width:900px){.hlayout{grid-template-columns:minmax(0,1fr)}.hidx{position:static;max-height:none;order:-1}}
 .inota{font-size:13px!important;color:var(--muted)}
+
+.est{display:flex;flex-direction:column;gap:14px}
+.est-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.est-timer{display:flex;flex-direction:column;align-items:center;gap:12px;position:relative}
+.est-svg{width:220px;height:220px;transform:rotate(-90deg)}
+.est-bg{fill:none;stroke:var(--line);stroke-width:10}
+.est-fg{fill:none;stroke:var(--accent);stroke-width:10;stroke-linecap:round;transition:stroke-dashoffset 1s linear}
+.est-fg.brk{stroke:var(--ok)}
+.est-mid{position:absolute;top:16px;height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+.est-time{font-family:var(--f-mono);font-size:44px;font-weight:600;letter-spacing:.02em}
+.est-lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;min-height:16px}
+.est-btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.est-b{border:1.5px solid var(--accent);background:none;color:var(--accent);border-radius:999px;padding:8px 16px;font-weight:600}
+.est-b.pri{background:var(--accent);color:var(--card)}
+.est-b.ghost{border-color:var(--line);color:var(--muted)}
+.est-link{background:none;border:0;color:var(--accent);text-decoration:underline;font-size:13px}
+.est-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.est-h2{font-family:var(--f-head);font-size:19px;margin:0}
+.est-big{font-size:17px;margin:10px 0 6px}.est-big b{font-size:26px;font-family:var(--f-head)}
+.est-bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden}.est-bar span{display:block;height:100%;background:var(--ok);border-radius:99px}
+.est-small{font-size:13px;color:var(--muted);margin:6px 0 0}.est-small b{color:var(--ink)}
+.est-av{margin:10px 0 0;padding:8px 12px;border-radius:10px;background:var(--accent-soft);font-size:14px}
+.est-av.rep{background:var(--rep-soft);color:var(--rep)}.est-av.ok{background:var(--ok-soft);color:var(--ok)}
+.est-chip{border:1px solid var(--line);background:none;border-radius:999px;padding:4px 12px;font-size:13px;color:var(--muted)}
+.est-chip.on{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.est-list{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-direction:column;gap:4px}
+.est-sl{display:grid;grid-template-columns:110px 1fr auto;gap:8px;padding:6px 10px;border-radius:8px;background:var(--bg);font-size:14px;border-left:3px solid var(--line)}
+.est-sl.ok{border-left-color:var(--ok)}.est-sl.ok .est-st{color:var(--ok)}
+.est-sl.part{border-left-color:var(--part)}.est-sl.part .est-st{color:var(--part)}
+.est-sl.rep{border-left-color:var(--rep)}.est-sl.rep .est-st{color:var(--rep)}
+.est-sl.cur{border-left-color:var(--accent);background:var(--accent-soft)}.est-sl.cur .est-st{color:var(--accent);font-weight:600}
+.est-h{font-family:var(--f-mono);font-size:13px}.est-st{font-size:13px;color:var(--muted)}
+.est-x{border:0;background:none;color:var(--rep);font-weight:700;padding:0 4px}
+.est-det summary{cursor:pointer;font-size:14px;color:var(--accent);margin-top:10px}
+.est-week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px}
+.est-col{display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 0;border-radius:8px}
+.est-col.hoy{background:var(--accent-soft)}
+.est-colbar{position:relative;width:26px;height:110px;background:var(--bg);border-radius:6px;overflow:hidden;border:1px solid var(--line)}
+.est-colbar .val{position:absolute;left:0;right:0;bottom:0;background:var(--accent);border-radius:4px 4px 0 0}
+.est-colbar .val.ok{background:var(--ok)}.est-colbar .val.rep{background:var(--rep)}
+.est-colbar .obj{position:absolute;left:-2px;right:-2px;border-top:2px dashed var(--ink);opacity:.55}
+.est-cv{font-size:11px;font-family:var(--f-mono)}.est-cd{font-size:12px;color:var(--muted);text-transform:capitalize}
+.est-g{border:0;background:none;font-size:15px;opacity:.25;padding:0}.est-g.on{opacity:1}.est-g0{font-size:15px;min-height:20px}
+.est-tab{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}.est-tab th,.est-tab td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left}
+.est-tab th{font-size:11px;text-transform:uppercase;color:var(--muted);letter-spacing:.04em}
+.est input{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
 </style>
 </head><body>
 
@@ -220,6 +266,7 @@ button.chip{cursor:pointer}
   <div class="bar"><span class="brand">Agentes de Hacienda · tercera vuelta</span><span class="save" id="save"></span></div>
   <div class="tabs" role="tablist">
     <button class="tab" role="tab" id="tab-dia" aria-selected="true" data-view="dia">Día</button>
+    <button class="tab" role="tab" id="tab-estudio" aria-selected="false" data-view="estudio">Estudio</button>
     <button class="tab" role="tab" id="tab-practica" aria-selected="false" data-view="practica">Práctica</button>
     <button class="tab" role="tab" id="tab-semana" aria-selected="false" data-view="semana">Calendario</button>
     <button class="tab" role="tab" id="tab-historias" aria-selected="false" data-view="historias">Historias</button>
@@ -855,11 +902,248 @@ function renderArts(){
   return METODO + GUIAS.map(g => guiaHTML(g,false)).join("") + renderDominio();
 }
 
+/* ---------- Estudio: horario, temporizador 50/10 y registro de horas ---------- */
+const EST_DEF = {
+  foco: 50, descanso: 10,
+  gymDias: [1,3,5],
+  normal: { m: "09:00", mb: 4, t: "15:30", tb: 4, obj: 360 },
+  gym:    { m: "11:15", mb: 3, t: "15:30", tb: 5, obj: 360 },
+  sab:    { m: "09:30", mb: 4, t: "",      tb: 0, obj: 200 },
+  dom:    { m: "",      mb: 0, t: "",      tb: 0, obj: 0 }
+};
+function EST(){
+  if (!state.estudio || typeof state.estudio !== "object") state.estudio = {};
+  const e = state.estudio;
+  e.ses = e.ses || {}; e.gym = e.gym || {};
+  e.cfg = Object.assign(JSON.parse(JSON.stringify(EST_DEF)), e.cfg || {});
+  return e;
+}
+const estMin = h => { if (!h) return null; const [a,b] = h.split(":").map(Number); return a*60+b; };
+const estHora = m => pad(Math.floor(m/60)) + ":" + pad(m%60);
+const estHM = m => { m = Math.round(m); const h = Math.floor(m/60), r = m%60; return h ? (h + " h" + (r ? " " + pad(r) : "")) : (r + " min"); };
+const estDow = f => new Date(f + "T12:00:00").getDay();
+function estEsGym(f){ const e = EST(); return (f in e.gym) ? !!e.gym[f] : e.cfg.gymDias.includes(estDow(f)); }
+function estTipo(f){ const w = estDow(f); return w === 0 ? "dom" : w === 6 ? "sab" : estEsGym(f) ? "gym" : "normal"; }
+function estPlan(f){
+  const e = EST(), c = e.cfg[estTipo(f)], F = e.cfg.foco, D = e.cfg.descanso, out = [];
+  [["m", c.m, c.mb, "Mañana"], ["t", c.t, c.tb, "Tarde"]].forEach(([k, ini, n, nom]) => {
+    const s = estMin(ini); if (s === null) return;
+    for (let i = 0; i < n; i++){ const a = s + i*(F+D); out.push({ id: k + (i+1), tramo: nom, ini: a, fin: a + F }); }
+  });
+  return out;
+}
+function estObj(f){ const e = EST(); return e.cfg[estTipo(f)].obj || 0; }
+function estSes(f){ return EST().ses[f] || []; }
+function estTotal(f){ return estSes(f).reduce((a, s) => a + (s.min || 0), 0); }
+const estNowMin = () => { const d = new Date(); return d.getHours()*60 + d.getMinutes(); };
+
+/* temporizador: solo en este dispositivo (se guarda la sesión al acabar) */
+let estT = null; try { estT = JSON.parse(localStorage.getItem("hoy-timer") || "null"); } catch(e){}
+function estTSave(){ try { estT ? localStorage.setItem("hoy-timer", JSON.stringify(estT)) : localStorage.removeItem("hoy-timer"); } catch(e){} }
+function estElapsed(){ if (!estT) return 0; const now = estT.pausa || Date.now(); return Math.max(0, (now - estT.ini - (estT.acum || 0)) / 1000); }
+function estRest(){ return estT ? estT.dur - estElapsed() : 0; }
+function estSlotLibre(f){
+  const hechos = new Set(estSes(f).map(s => s.slot).filter(Boolean));
+  return estPlan(f).find(p => !hechos.has(p.id)) || null;
+}
+function estRegistrar(min, extra){
+  if (min < 1) return;
+  const e = EST(), f = (extra && extra.fecha) || iso(new Date());
+  (e.ses[f] = e.ses[f] || []).push(Object.assign({ min: Math.round(min) }, extra || {}, { fecha: undefined }));
+  scheduleSave();
+}
+function estBeep(n){
+  try { const C = new (window.AudioContext || window.webkitAudioContext)();
+    for (let i = 0; i < (n || 3); i++){ const o = C.createOscillator(), g = C.createGain(); o.connect(g); g.connect(C.destination);
+      o.frequency.value = 880; const t = C.currentTime + i*0.45; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.3, t+0.02); g.gain.exponentialRampToValueAtTime(0.0001, t+0.35); o.start(t); o.stop(t+0.4); }
+  } catch(e){}
+}
+function estAviso(t){ try { if ("Notification" in window && Notification.permission === "granted") new Notification(t); } catch(e){} }
+let estLock = null;
+async function estWake(on){ try { if (on && "wakeLock" in navigator && !estLock) estLock = await navigator.wakeLock.request("screen"); if (!on && estLock){ estLock.release(); estLock = null; } } catch(e){} }
+
+function estStart(){
+  const f = iso(new Date()), slot = estSlotLibre(f), now = Date.now();
+  let tarde = 0; if (slot){ tarde = Math.max(0, estNowMin() - slot.ini); }
+  estT = { fase: "foco", ini: now, dur: EST().cfg.foco*60, acum: 0, pausa: null, slot: slot ? slot.id : null, tarde, fecha: f };
+  estTSave(); estWake(true); render();
+}
+function estFinFoco(completo){
+  if (!estT) return;
+  const min = completo ? estT.dur/60 : estElapsed()/60;
+  estRegistrar(min, { slot: min >= 30 ? estT.slot : null, tarde: estT.tarde, ini: new Date(estT.ini).toTimeString().slice(0,5), fecha: estT.fecha });
+  if (completo){
+    const finFoco = estT.ini + estT.acum + estT.dur*1000;
+    estT = { fase: "descanso", ini: finFoco, dur: EST().cfg.descanso*60, acum: 0, pausa: null };
+    estBeep(3); estAviso("Bloque terminado. Descanso de " + EST().cfg.descanso + " minutos.");
+  } else { estT = null; estWake(false); }
+  estTSave(); render();
+}
+function estTick(){
+  if (estT && !estT.pausa && estRest() <= 0){
+    if (estT.fase === "foco") estFinFoco(true);
+    else { estT = null; estTSave(); estWake(false); estBeep(2); estAviso("Fin del descanso: al siguiente bloque."); render(); }
+  }
+  const el = document.getElementById("est-time");
+  if (estT){
+    const r = Math.max(0, Math.ceil(estRest())), txt = pad(Math.floor(r/60)) + ":" + pad(r%60);
+    if (el) el.textContent = txt;
+    const ring = document.getElementById("est-ring");
+    if (ring){ const C = 2*Math.PI*88; ring.style.strokeDashoffset = String(C * (1 - Math.min(1, estElapsed()/estT.dur))); }
+    document.title = (estT.fase === "foco" ? "⏱ " : "☕ ") + txt + " · Estudio";
+  } else if (document.title.includes("· Estudio")) document.title = "Hoy · Agentes de Hacienda";
+  if (view === "estudio" && !estT && Date.now() % 60000 < 1000){ const ae = document.activeElement; if (!(ae && ae.closest && ae.closest(".est") && /INPUT|SELECT/.test(ae.tagName))) render(); }
+}
+setInterval(estTick, 1000);
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible"){ estTick(); if (estT && estT.fase === "foco" && !estT.pausa) estWake(true); } });
+
+function estLunes(f){ const d = new Date(f + "T12:00:00"); const w = (d.getDay() + 6) % 7; d.setDate(d.getDate() - w); return iso(d); }
+function estSumaDias(f, n){ const d = new Date(f + "T12:00:00"); d.setDate(d.getDate() + n); return iso(d); }
+function estSemana(lunes){ return [0,1,2,3,4,5,6].map(i => estSumaDias(lunes, i)); }
+
+function renderEstudio(){
+  const e = EST(), hoy = iso(new Date()), now = estNowMin(), tipo = estTipo(hoy);
+  const plan = estPlan(hoy), ses = estSes(hoy), total = estTotal(hoy), obj = estObj(hoy);
+  const hechos = new Map(ses.filter(s => s.slot).map(s => [s.slot, s]));
+  const DIAS = ["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+  const curSlot = estT && estT.fase === "foco" ? estT.slot : null;
+
+  /* aviso de puntualidad */
+  let aviso = "";
+  const prox = plan.find(p => !hechos.has(p.id));
+  if (!estT && prox && now > prox.ini + 5 && now < prox.fin + 60){
+    aviso = `<p class="est-av rep">El bloque de las <b>${estHora(prox.ini)}</b> empezó hace <b>${estHM(now - prox.ini)}</b>. Dale a empezar ahora: el retraso se apunta, pero el bloque aún cuenta.</p>`;
+  } else if (!estT && prox && prox.ini - now <= 15 && prox.ini >= now){
+    aviso = `<p class="est-av">Próximo bloque a las <b>${estHora(prox.ini)}</b>. Prepara la mesa.</p>`;
+  } else if (!estT && !prox && plan.length && total >= obj){
+    aviso = `<p class="est-av ok">Objetivo de hoy cumplido. Lo que hagas de más suma igual.</p>`;
+  }
+
+  /* temporizador */
+  const C = 2*Math.PI*88;
+  const fase = estT ? estT.fase : null;
+  const r = estT ? Math.max(0, Math.ceil(estRest())) : e.cfg.foco*60;
+  const tlabel = fase === "foco" ? (estT.pausa ? "En pausa" : "Estudiando") : fase === "descanso" ? "Descanso" : "Listo";
+  const slotTxt = fase === "foco" && estT.slot ? (() => { const p = plan.find(x => x.id === estT.slot); return p ? `Bloque ${p.tramo.toLowerCase()} ${estHora(p.ini)}` : ""; })() : "";
+  const btns = !estT ? `<button class="est-b pri" data-est="start">Empezar bloque de ${e.cfg.foco} min</button>`
+    : fase === "foco" ? (estT.pausa ? `<button class="est-b pri" data-est="resume">Seguir</button>` : `<button class="est-b" data-est="pause">Pausa</button>`) +
+        `<button class="est-b" data-est="stop">Terminar y guardar</button><button class="est-b ghost" data-est="cancel">Descartar (no cuenta)</button>`
+    : `<button class="est-b pri" data-est="start">Saltar descanso y empezar</button><button class="est-b ghost" data-est="cancel">Quitar descanso</button>`;
+  const timer = `<section class="est-card est-timer">
+    <svg viewBox="0 0 200 200" class="est-svg"><circle cx="100" cy="100" r="88" class="est-bg"/>
+      <circle id="est-ring" cx="100" cy="100" r="88" class="est-fg ${fase === "descanso" ? "brk" : ""}" style="stroke-dasharray:${C};stroke-dashoffset:${estT ? C*(1-Math.min(1, estElapsed()/estT.dur)) : C}"/></svg>
+    <div class="est-mid"><div class="est-lbl">${tlabel}</div><div id="est-time" class="est-time">${pad(Math.floor(r/60))}:${pad(r%60)}</div><div class="est-lbl">${slotTxt}</div></div>
+    <div class="est-btns">${btns}</div>
+    ${("Notification" in window && Notification.permission === "default") ? `<button class="est-link" data-est="notif">Activar avisos del navegador al acabar cada bloque</button>` : ""}
+  </section>`;
+
+  /* progreso de hoy */
+  const pct = obj ? Math.min(100, Math.round(total/obj*100)) : 0;
+  const falta = Math.max(0, obj - total);
+  const restantes = plan.filter(p => !hechos.has(p.id) && p.fin > now).length;
+  const capacidad = restantes * e.cfg.foco;
+  let ritmo = "";
+  if (obj && falta > 0){
+    ritmo = capacidad >= falta ? `Te faltan <b>${estHM(falta)}</b>; quedan ${restantes} bloque${restantes===1?"":"s"} en el horario.`
+      : `Te faltan <b>${estHM(falta)}</b> y en el horario solo quedan ${estHM(capacidad)}: <b>tendrás que añadir ${Math.ceil((falta-capacidad)/e.cfg.foco)} bloque${Math.ceil((falta-capacidad)/e.cfg.foco)===1?"":"s"} extra</b>.`;
+  }
+  const gymTog = (tipo === "normal" || tipo === "gym") ? `<button class="est-chip ${tipo==="gym"?"on":""}" data-est="gym" data-f="${hoy}">🏋 ${tipo === "gym" ? "Hoy voy al gimnasio" : "Hoy no voy al gimnasio"} · cambiar</button>` : "";
+  const filas = plan.map(p => {
+    const s = hechos.get(p.id);
+    let st, cls;
+    if (s){ st = s.tarde > 5 ? `Hecho · empezó ${estHM(s.tarde)} tarde` : "Hecho a su hora"; cls = s.tarde > 5 ? "part" : "ok"; }
+    else if (curSlot === p.id){ st = "En curso"; cls = "cur"; }
+    else if (now >= p.fin){ st = "No hecho"; cls = "rep"; }
+    else if (now > p.ini + 5){ st = "Llegas tarde"; cls = "rep"; }
+    else { st = "Pendiente"; cls = ""; }
+    return `<li class="est-sl ${cls}"><span class="est-h">${estHora(p.ini)}–${estHora(p.fin)}</span><span>${p.tramo}</span><span class="est-st">${st}</span></li>`;
+  }).join("");
+  const sueltas = ses.filter(s => !s.slot);
+  const extra = sueltas.length ? `<p class="est-small">Fuera de bloque: ${sueltas.map(s => `${estHM(s.min)}${s.manual ? " (a mano)" : ""} <button class="est-x" data-est="del" data-i="${ses.indexOf(s)}" title="Borrar">×</button>`).join(" · ")}</p>` : "";
+  const hoyCard = `<section class="est-card">
+    <div class="est-row"><h2 class="est-h2">Hoy, ${DIAS[estDow(hoy)]} ${fmt(hoy)}</h2>${gymTog}</div>
+    ${obj ? `<div class="est-big"><b>${estHM(total)}</b> de ${estHM(obj)}</div>
+    <div class="est-bar"><span style="width:${pct}%"></span></div><p class="est-small">${ritmo || (total >= obj ? "Objetivo cumplido." : "")}</p>` : `<p>Domingo: descanso. Si estudias algo, apúntalo igual.</p>`}
+    ${aviso}
+    ${plan.length ? `<ol class="est-list">${filas}</ol>` : ""}
+    ${extra}
+    <details class="est-det"><summary>Añadir tiempo estudiado sin temporizador</summary>
+      <div class="est-row"><input id="est-man" type="number" min="1" max="600" placeholder="minutos" style="width:110px"><button class="est-b" data-est="man">Añadir</button></div>
+      <p class="est-small">Úsalo solo si de verdad estudiaste sin ponerlo. Se marca como «a mano».</p></details>
+  </section>`;
+
+  /* semana */
+  const lun = estLunes(hoy), dias = estSemana(lun);
+  const objSem = dias.reduce((a, f) => a + estObj(f), 0), totSem = dias.reduce((a, f) => a + estTotal(f), 0);
+  const objHastaHoy = dias.filter(f => f < hoy).reduce((a, f) => a + estObj(f), 0), totHastaAyer = dias.filter(f => f < hoy).reduce((a, f) => a + estTotal(f), 0);
+  const maxH = Math.max(...dias.map(f => Math.max(estObj(f), estTotal(f))), 60) * 1.12;
+  const cols = dias.map(f => {
+    const t = estTotal(f), o = estObj(f), h = Math.round(t/maxH*100), ho = Math.round(o/maxH*100);
+    const cls = f > hoy ? "fut" : o && t >= o ? "ok" : f < hoy && o ? "rep" : "";
+    const tp = estTipo(f);
+    return `<div class="est-col ${f===hoy?"hoy":""}"><div class="est-colbar">${o ? `<span class="obj" style="bottom:${ho}%"></span>` : ""}<span class="val ${cls}" style="height:${h}%"></span></div>
+      <div class="est-cv">${t ? estHM(t) : "–"}</div><div class="est-cd">${DIAS[estDow(f)].slice(0,3)}</div>
+      ${(tp==="gym"||tp==="normal") && f >= hoy ? `<button class="est-g ${tp==="gym"?"on":""}" data-est="gym" data-f="${f}" title="Día de gimnasio">🏋</button>` : `<div class="est-g0">${tp==="gym"?"🏋":""}</div>`}</div>`;
+  }).join("");
+  const deuda = objHastaHoy - totHastaAyer;
+  const semCard = `<section class="est-card"><div class="est-row"><h2 class="est-h2">Esta semana</h2><span class="est-small"><b>${estHM(totSem)}</b> de ${estHM(objSem)}</span></div>
+    <div class="est-week">${cols}</div>
+    <p class="est-small">${objHastaHoy ? (deuda > 0 ? `Hasta ayer llevas <b>${estHM(deuda)} menos</b> de lo previsto.` : `Hasta ayer vas al día${deuda < 0 ? ` (+${estHM(-deuda)})` : ""}.`) : "Semana nueva: hoy empieza la cuenta."} Toca 🏋 en un día para marcarlo o desmarcarlo como día de gimnasio.</p></section>`;
+
+  /* historial */
+  const semanas = [1,2,3,4].map(i => estSumaDias(lun, -7*i)).map(l => { const ds = estSemana(l); return { l, t: ds.reduce((a,f)=>a+estTotal(f),0), o: ds.reduce((a,f)=>a+estObj(f),0), ok: ds.filter(f => estObj(f) && estTotal(f) >= estObj(f)).length }; }).filter(s => s.t > 0);
+  let racha = 0; for (let f = estSumaDias(hoy, -1); racha < 400; f = estSumaDias(f, -1)){ const o = estObj(f); if (!o) continue; if (estTotal(f) >= o) racha++; else break; }
+  const hist = `<section class="est-card"><div class="est-row"><h2 class="est-h2">Constancia</h2><span class="est-small">Racha: <b>${racha}</b> día${racha===1?"":"s"} seguidos cumpliendo</span></div>
+    ${semanas.length ? `<table class="est-tab"><thead><tr><th>Semana</th><th>Horas</th><th>Objetivo</th><th>Días cumplidos</th></tr></thead><tbody>${semanas.map(s => `<tr><td>${fmt(s.l)}</td><td><b>${estHM(s.t)}</b></td><td>${estHM(s.o)}</td><td>${s.ok}</td></tr>`).join("")}</tbody></table>` : `<p class="est-small">Aquí verás las semanas anteriores en cuanto haya registro.</p>`}</section>`;
+
+  /* ajustes */
+  const cf = e.cfg, inp = (k, f, t) => `<input data-cfg="${k}.${f}" value="${cf[k][f] ?? ""}" ${t==="n" ? 'type="number" min="0" max="12" style="width:58px"' : 'type="time" style="width:110px"'}>`;
+  const fila = (k, nom) => `<tr><td>${nom}</td><td>${inp(k,"m")}</td><td>${inp(k,"mb","n")}</td><td>${inp(k,"t")}</td><td>${inp(k,"tb","n")}</td><td><input data-cfg="${k}.objh" type="number" step="0.25" min="0" max="12" value="${(cf[k].obj||0)/60}" style="width:64px"></td></tr>`;
+  const ajustes = `<details class="est-card est-det"><summary><b>Ajustar horario</b></summary>
+    <table class="est-tab"><thead><tr><th></th><th>Mañana</th><th>Bloques</th><th>Tarde</th><th>Bloques</th><th>Objetivo (h)</th></tr></thead><tbody>
+    ${fila("normal","Día normal")}${fila("gym","Día de gimnasio")}${fila("sab","Sábado")}${fila("dom","Domingo")}</tbody></table>
+    <p class="est-small">Días de gimnasio por defecto: ${[1,2,3,4,5].map(w => `<label style="margin-right:8px"><input type="checkbox" data-gymdef="${w}" ${cf.gymDias.includes(w)?"checked":""}> ${DIAS[w].slice(0,3)}</label>`).join("")}</p>
+    <p class="est-small">Bloques de ${cf.foco} min de estudio y ${cf.descanso} de descanso. Cada bloque cuenta solo el tiempo con el temporizador en marcha.</p>
+    <button class="est-b" data-est="reset">Volver al horario inicial</button></details>`;
+
+  return `<div class="est">${timer}${hoyCard}${semCard}${hist}${ajustes}</div>`;
+}
+
+app.addEventListener("click", ev => {
+  const b = ev.target.closest("[data-est]"); if (!b) return;
+  const a = b.dataset.est, e = EST();
+  if (a === "start"){ if (estT && estT.fase === "descanso"){ estT = null; } estStart(); return; }
+  if (a === "pause" && estT){ estT.pausa = Date.now(); estTSave(); estWake(false); render(); return; }
+  if (a === "resume" && estT){ estT.acum += Date.now() - estT.pausa; estT.pausa = null; estTSave(); estWake(true); render(); return; }
+  if (a === "stop"){ estFinFoco(false); return; }
+  if (a === "cancel"){ estT = null; estTSave(); estWake(false); render(); return; }
+  if (a === "notif"){ try { Notification.requestPermission().then(() => render()); } catch(e){} return; }
+  if (a === "gym"){ const f = b.dataset.f; e.gym[f] = !estEsGym(f); scheduleSave(); render(); return; }
+  if (a === "man"){ const v = Number((document.getElementById("est-man")||{}).value); if (v >= 1 && v <= 600){ estRegistrar(v, { manual: true }); render(); } return; }
+  if (a === "del"){ const f = iso(new Date()), i = Number(b.dataset.i); if (e.ses[f]){ e.ses[f].splice(i, 1); scheduleSave(); render(); } return; }
+  if (a === "reset"){ delete state.estudio.cfg; scheduleSave(); render(); return; }
+});
+app.addEventListener("change", ev => {
+  const t = ev.target, e = EST();
+  if (t.dataset.cfg){
+    const [k, f] = t.dataset.cfg.split(".");
+    const c = Object.assign({}, e.cfg[k]);
+    if (f === "objh") c.obj = Math.round(Number(t.value || 0) * 60);
+    else if (f === "mb" || f === "tb") c[f] = Math.max(0, Math.min(12, Number(t.value || 0)));
+    else c[f] = t.value;
+    state.estudio.cfg = Object.assign({}, e.cfg, { [k]: c }); scheduleSave(); render(); return;
+  }
+  if (t.dataset.gymdef){
+    const w = Number(t.dataset.gymdef), s = new Set(e.cfg.gymDias); t.checked ? s.add(w) : s.delete(w);
+    state.estudio.cfg = Object.assign({}, e.cfg, { gymDias: [...s].sort() }); scheduleSave(); render();
+  }
+});
+
 function render(){
   document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-selected", String(t.dataset.view === view)));
   app.classList.toggle("wide", (view === "historias" || view === "guias" || view === "esquemas" || view === "teoria") && !!histOpen);
   const ae = document.activeElement && document.activeElement.id;
-  app.innerHTML = syncBox() + (view === "dia" ? renderHoy() : view === "excel" ? renderDia() : view === "semana" ? renderPlan() : view === "practica" ? renderPractica() : view === "historias" || view === "guias" || view === "esquemas" ? renderHistorias() : view === "teoria" ? renderTeoria() : view === "info" ? renderInfo() : renderHoy());
+  app.innerHTML = syncBox() + (view === "dia" ? renderHoy() : view === "estudio" ? renderEstudio() : view === "excel" ? renderDia() : view === "semana" ? renderPlan() : view === "practica" ? renderPractica() : view === "historias" || view === "guias" || view === "esquemas" ? renderHistorias() : view === "teoria" ? renderTeoria() : view === "info" ? renderInfo() : renderHoy());
   if (ae && (ae==="ac"||ae==="pr")) { const el=document.getElementById(ae); if (el){ el.focus(); el.setSelectionRange(el.value.length, el.value.length);} }
 }
 
