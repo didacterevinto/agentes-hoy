@@ -544,7 +544,7 @@ function hSpy(){ if ((view !== "historias" && view !== "guias" && view !== "esqu
 window.addEventListener("scroll", hSpy, { passive: true });
 function renderHistorias(){
   const G = view === "guias", E = view === "esquemas", KIND = E ? "Esquema" : G ? "Guía" : "Historia";
-  const hs = INFO.filter(e => e.tag === KIND);
+  const hs = INFO.filter(e => e.tag === KIND).sort((x, y) => (y.fecha || "").localeCompare(x.fecha || ""));
   if (histOpen){ const h = hs.find(x => x.id === histOpen);
     if (h){ let k = 0;
       const body = h.html.replace(/<h4>/g, () => `<h4 id="hcap-${k++}" class="hcap-h">`);
