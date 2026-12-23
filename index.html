@@ -958,7 +958,8 @@ function estElapsed(){ if (!estT) return 0; const now = estT.pausa || Date.now()
 function estRest(){ return estT ? estT.dur - estElapsed() : 0; }
 function estSlotLibre(f){
   const hechos = new Set(estSes(f).map(s => s.slot).filter(Boolean));
-  return estPlan(f).find(p => !hechos.has(p.id)) || null;
+  const now = estNowMin();
+  return estPlan(f).find(p => !hechos.has(p.id) && p.fin + 60 > now) || null;
 }
 function estRegistrar(min, extra){
   if (min < 1) return;
@@ -985,7 +986,7 @@ function estStart(){
 function estFinFoco(completo){
   if (!estT) return;
   const min = completo ? estT.dur/60 : estElapsed()/60;
-  estRegistrar(min, { slot: min >= 30 ? estT.slot : null, tarde: estT.tarde, ini: new Date(estT.ini).toTimeString().slice(0,5), fecha: estT.fecha });
+  estRegistrar(min, { slot: estT.slot, parcial: !completo && min < estT.dur/60 - 1, tarde: estT.tarde, ini: new Date(estT.ini).toTimeString().slice(0,5), fecha: estT.fecha });
   if (completo){
     const finFoco = estT.ini + estT.acum + estT.dur*1000;
     estT = { fase: "descanso", ini: finFoco, dur: EST().cfg.descanso*60, acum: 0, pausa: null };
@@ -1002,6 +1003,7 @@ function estTick(){
   if (estT){
     const r = Math.max(0, Math.ceil(estRest())), txt = pad(Math.floor(r/60)) + ":" + pad(r%60);
     if (el) el.textContent = txt;
+    const sb = document.getElementById("est-stop"); if (sb && estT.fase === "foco") sb.textContent = "Terminar y guardar " + estHM(estElapsed()/60);
     const ring = document.getElementById("est-ring");
     if (ring){ const C = 2*Math.PI*88; ring.style.strokeDashoffset = String(C * (1 - Math.min(1, estElapsed()/estT.dur))); }
     document.title = (estT.fase === "foco" ? "⏱ " : "☕ ") + txt + " · Estudio";
@@ -1020,7 +1022,8 @@ function renderEstudio(){
   const plan = estPlan(hoy), ses = estSes(hoy), total = estTotal(hoy), obj = estObj(hoy);
   const hechos = new Map(ses.filter(s => s.slot).map(s => [s.slot, s]));
   const DIAS = ["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
-  const curSlot = estT && estT.fase === "foco" ? estT.slot : null;
+  const viejo = !!(estT && estT.fase === "foco" && estT.fecha && estT.fecha !== hoy);
+  const curSlot = estT && estT.fase === "foco" && !viejo ? estT.slot : null;
 
   /* aviso de puntualidad */
   let aviso = "";
@@ -1040,16 +1043,19 @@ function renderEstudio(){
   const C = 2*Math.PI*88;
   const fase = estT ? estT.fase : null;
   const r = estT ? Math.max(0, Math.ceil(estRest())) : e.cfg.foco*60;
-  const tlabel = fase === "foco" ? (estT.pausa ? "En pausa" : "Estudiando") : fase === "descanso" ? "Descanso" : "Listo";
-  const slotTxt = fase === "foco" && estT.slot ? (() => { const p = plan.find(x => x.id === estT.slot); return p ? `Bloque ${p.tramo.toLowerCase()} ${estHora(p.ini)}` : ""; })() : "";
+  const tlabel = viejo ? "Sin terminar" : fase === "foco" ? (estT.pausa ? "En pausa" : "Estudiando") : fase === "descanso" ? "Descanso" : "Listo";
+  const slotTxt = fase === "foco" && estT.slot ? (() => { const p = (viejo ? estPlan(estT.fecha) : plan).find(x => x.id === estT.slot); return p ? `Bloque ${p.tramo.toLowerCase()} ${estHora(p.ini)}` : ""; })() : "";
+  const diaT = viejo ? DIAS[estDow(estT.fecha)] + " " + fmt(estT.fecha) : "";
   const btns = !estT ? `<button class="est-b pri" data-est="start">Empezar bloque de ${e.cfg.foco} min</button>`
+    : viejo ? `<button class="est-b pri" data-est="stop">Guardar ${estHM(estElapsed()/60)} en el ${diaT}</button><button class="est-b ghost" data-est="cancel">Descartar (no cuenta)</button>`
     : fase === "foco" ? (estT.pausa ? `<button class="est-b pri" data-est="resume">Seguir</button>` : `<button class="est-b" data-est="pause">Pausa</button>`) +
-        `<button class="est-b" data-est="stop">Terminar y guardar</button><button class="est-b ghost" data-est="cancel">Descartar (no cuenta)</button>`
+        `<button class="est-b" id="est-stop" data-est="stop">Terminar y guardar ${estHM(estElapsed()/60)}</button><button class="est-b ghost" data-est="cancel">Descartar (no cuenta)</button>`
     : `<button class="est-b pri" data-est="start">Saltar descanso y empezar</button><button class="est-b ghost" data-est="cancel">Quitar descanso</button>`;
   const timer = `<section class="est-card est-timer">
     <svg viewBox="0 0 200 200" class="est-svg"><circle cx="100" cy="100" r="88" class="est-bg"/>
       <circle id="est-ring" cx="100" cy="100" r="88" class="est-fg ${fase === "descanso" ? "brk" : ""}" style="stroke-dasharray:${C};stroke-dashoffset:${estT ? C*(1-Math.min(1, estElapsed()/estT.dur)) : C}"/></svg>
     <div class="est-mid"><div class="est-lbl">${tlabel}</div><div id="est-time" class="est-time">${pad(Math.floor(r/60))}:${pad(r%60)}</div><div class="est-lbl">${slotTxt}</div></div>
+    ${viejo ? `<p class="est-small" style="text-align:center;max-width:460px">Este bloque lo empezaste el <b>${diaT}</b> a las ${new Date(estT.ini).toTimeString().slice(0,5)} y no lo terminaste. Si lo guardas, los minutos se suman a ese día, no a hoy.</p>` : ""}
     <div class="est-btns">${btns}</div>
     ${("Notification" in window && Notification.permission === "default") ? `<button class="est-link" data-est="notif">Activar avisos del navegador al acabar cada bloque</button>` : ""}
   </section>`;
@@ -1068,7 +1074,11 @@ function renderEstudio(){
   const filas = plan.map(p => {
     const s = hechos.get(p.id);
     let st, cls;
-    if (s){ st = s.tarde > 5 ? `Hecho · empezó ${estHM(s.tarde)} tarde` : "Hecho a su hora"; cls = s.tarde > 5 ? "part" : "ok"; }
+    if (s){ const parcial = s.parcial || (s.min || 0) < e.cfg.foco - 1, antes = s.ini && estMin(s.ini) < p.ini - 5;
+      if (parcial){ st = `A medias · ${estHM(s.min)} de ${e.cfg.foco}`; cls = "part"; }
+      else if (antes){ st = `Hecho antes · empezó ${s.ini}`; cls = "ok"; }
+      else if (s.tarde > 5){ st = `Hecho · empezó ${estHM(s.tarde)} tarde`; cls = "part"; }
+      else { st = "Hecho a su hora"; cls = "ok"; } }
     else if (curSlot === p.id){ st = "En curso"; cls = "cur"; }
     else if (now >= p.fin){ st = "No hecho"; cls = "rep"; }
     else if (now > p.ini + 5){ st = "Llegas tarde"; cls = "rep"; }
