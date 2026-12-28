@@ -541,7 +541,7 @@ let histOpen = null;
 function hSpy(){ if ((view !== "historias" && view !== "guias" && view !== "esquemas") || !histOpen) return;
   const hs = [...document.querySelectorAll(".hcap-h")]; if (!hs.length) return;
   let cur = 0; hs.forEach((el, i) => { if (el.getBoundingClientRect().top < window.innerHeight * 0.35) cur = i; });
-  document.querySelectorAll(".hidx a").forEach(a => a.classList.toggle("on", Number(a.dataset.hcap) === cur));
+  const links = [...document.querySelectorAll(".hidx a")]; let best = null; links.forEach(a => { if (Number(a.dataset.hcap) <= cur) best = a; }); links.forEach(a => a.classList.toggle("on", a === best));
   const on = document.querySelector(".hidx a.on"), box = document.querySelector(".hidx");
   if (on && box && getComputedStyle(box).position === "sticky"){ const r = on.getBoundingClientRect(), b = box.getBoundingClientRect(); if (r.top < b.top + 30 || r.bottom > b.bottom - 30) box.scrollTop += r.top - b.top - 40; } }
 window.addEventListener("scroll", hSpy, { passive: true });
@@ -552,7 +552,9 @@ function renderHistorias(){
   if (histOpen){ const h = hs.find(x => x.id === histOpen);
     if (h){ let k = 0;
       const body = h.html.replace(/<h4>/g, () => `<h4 id="hcap-${k++}" class="hcap-h">`);
-      const idx = (h.indice || []).map((c, i) => `<a href="#hcap-${i}" data-hcap="${i}">${esc(c[0])}</a><ul>${c[1].map(it => `<li><b>${esc(it[0])}</b><span>${esc(it[1])}</span></li>`).join("")}</ul>`).join("");
+      const heads = [...h.html.matchAll(/<h4>([\s\S]*?)<\/h4>/g)].map(m => m[1].replace(/<[^>]+>/g, "").split(" · ")[0].trim());
+      const hk = (c, i) => { const key = String(c[0]).split(" · ")[0].trim(); let j = heads.indexOf(key); if (j < 0) j = heads.findIndex(t => t.startsWith(key)); return j < 0 ? i : j; };
+      const idx = (h.indice || []).map((c, i) => `<a href="#hcap-${hk(c, i)}" data-hcap="${hk(c, i)}">${esc(c[0])}</a><ul>${c[1].map(it => `<li><b>${esc(it[0])}</b><span>${esc(it[1])}</span></li>`).join("")}</ul>`).join("");
       return `<div class="nav"><button data-histback="1">‹ ${E ? "Todos los esquemas" : G ? "Todas las guías" : "Todas las historias"}</button></div>
       <div class="hlayout"${idx ? "" : ' style="grid-template-columns:minmax(0,1fr)"'}><article class="hstory"${idx ? "" : ' style="max-width:none"'}><div class="lbl">${KIND}</div><h1>${esc(h.corto || h.titulo)}</h1><p style="color:var(--muted);font-size:14px">${esc(h.arts || "")}</p>${body}</article>
       ${idx ? `<aside class="hidx"><details open><summary>${G ? "Índice de pasos" : "Índice de artículos"}</summary>${idx}</details></aside>` : ""}</div>`; } }
